@@ -18,6 +18,7 @@
 
 ## News
 
+- 🚧 **In progress** · We are preparing the documentation and results for the **NCLT** experiments.
 - 🚀 **Dec 2026** · We released the [PyTorch implementation](models/diff_kalman.py) and [experiment configs](configs) for MOT17 and Lorenz.
 - 🎉 **Sep 2026** · Diff-Kalman was accepted to the **NeurIPS 2026 Main Track** as a poster.
 
