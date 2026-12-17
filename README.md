@@ -2,23 +2,36 @@
 <h3 align="center">Difference-Driven Learning for Structure-Preserving Kalman Filtering</h3>
 
 <p align="center">
-  <strong>NeurIPS 2026 Main Track · Poster</strong>
+  <img src="https://img.shields.io/badge/NeurIPS_2026-Main_Track_%C2%B7_Poster-6554C0?style=flat-square" alt="NeurIPS 2026 Main Track · Poster">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/PyTorch-2.5.1%2B-EE4C2C?style=flat-square&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch 2.5.1+">
 </p>
 
 <p align="center">
+  <a href="#news">News</a> ·
+  <a href="#overview">Overview</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#data-preparation">Data</a> ·
   <a href="#training">Training</a> ·
   <a href="#evaluation">Evaluation</a>
 </p>
 
-**Diff-Kalman** learns how to correct a Kalman filter while retaining its recursive prediction and update structure. A Transformer predicts state increments from past estimates and their first differences. Three recurrent modules fuse the learned and model-based increments, rescale the propagated covariance, and adjust the analytic Kalman gain.
+## News
+
+- 🚀 **Dec 2026** · We released the [PyTorch implementation](models/diff_kalman.py) and [experiment configs](configs) for MOT17 and Lorenz.
+- 🎉 **Sep 2026** · Diff-Kalman was accepted to the **NeurIPS 2026 Main Track** as a poster.
+
+## Overview
+
+**Diff-Kalman** learns corrections within the Kalman filter’s prediction and update steps. A Transformer predicts state increments from past estimates and their first differences.
 
 ![Diff-Kalman prediction and update framework](assets/diff_kalman_framework.png)
 
-## Installation
+**Prediction.** GSP-α blends the predicted increment with the model-based increment, while GSP-P rescales the propagated covariance.
 
-Use Python 3.10+ and PyTorch 2.5.1+.
+**Update.** GSP-K adjusts the analytic Kalman gain to control how strongly the observation corrects the prediction.
+
+## Installation
 
 ```bash
 git clone https://github.com/heu-gj/Diff-Kalman.git
@@ -50,7 +63,8 @@ python -m datasets.lorenz.generate /path/to/data_gen.pt --variance 1 --seed 10
 
 Match `--variance` to `system.r_var` in [lorenz.yaml](configs/lorenz.yaml): `1`, `0.1`, `0.01`, or `0.001` for 0, 10, 20, or 30 dB, respectively.
 
-> **Table 2:** Set `system.q_var` to `0.1` for the process noise variance reported in the paper. The default is approximately `0.15`.
+> [!NOTE]
+> To match the process noise variance in **Table 2**, set `system.q_var` to `0.1`. The default is approximately `0.15`.
 
 ## Training
 
