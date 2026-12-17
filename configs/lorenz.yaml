@@ -1,0 +1,61 @@
+name: lorenz
+seed: 10
+device: auto
+output_dir: runs
+
+data:
+  root: data/lorenz
+  train_window: 256
+  eval_start: 1  # run all 3000 frames, score frames 1..2999
+  workers: 0
+  train_count: null  # all 1000 noise realizations
+
+system:
+  dt: 0.02
+  sigma: 10.0
+  rho: 28.0
+  beta: 2.6666666666666665
+  taylor_order: 5
+  q_var: 0.15000130236148834  # float32(0.3873) squared. Table 2 specifies 0.1.
+  r_var: 1.0  # selects matching file: 1, 0.1, 0.01, 0.001
+  baseline_ones: true
+
+model:
+  history_length: 32
+  embedding_dim: 128
+  hidden_dim: 128
+  num_heads: 1
+  transformer_layers: 1
+  gru_layers: 1
+  dropout: 0.2
+  scaling_bound: 1.5
+  downsample_rate: 1
+  normalize_increment: false
+  alpha_init_bias: null
+
+train:
+  test_best: true
+  epochs: null
+  steps: 3500  # one batch with replacement per step, not a dataset pass
+  batch_size: 256
+  eval_batch_size: 10
+  eval_every: 50
+  lr: 0.00001
+  weight_decay: 0.0001
+  grad_clip: null
+  update_every: 1
+  plateau: false
+  save_period: 50
+
+loss:
+  prior: 1.0
+  posterior: 1.0
+  covariance: 1.0
+  latent: 0.0
+
+swanlab:
+  enabled: true
+  mode: offline
+  project: Diff-Kalman
+  workspace: null
+  plot_interval: 50

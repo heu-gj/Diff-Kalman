@@ -1,0 +1,58 @@
+name: euroc
+seed: 10
+device: auto
+output_dir: runs
+
+data:
+  root: E:/Dataset/EuRoC/pytorch
+  train_window: 256  # 3.2 s at 10 Hz
+  eval_start: 0
+  workers: 0
+  hz: 10
+  observation_seed: 10
+  stride: 128
+
+system:
+  sigma: 0.5
+  noise_scale: 5.0
+  noise: [0.00016968, 0.002, 0.000019393, 0.003]  # gyro, accel, gyro RW, accel RW
+
+model:
+  history_length: 16
+  embedding_dim: 128
+  hidden_dim: 128
+  num_heads: 1
+  transformer_layers: 2
+  gru_layers: 1
+  dropout: 0.1
+  scaling_bound: 2
+  downsample_rate: 1
+  normalize_increment: true
+  alpha_init_bias: -6.0
+
+train:
+  test_best: true
+  epochs: 3500
+  steps: null
+  batch_size: 256
+  eval_batch_size: 256
+  eval_every: 10
+  lr: 0.00001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  update_every: 1
+  plateau: true
+  save_period: 10
+
+loss:
+  prior: 1.0
+  posterior: 1.0
+  covariance: 1.0
+  latent: 0.1
+
+swanlab:
+  enabled: true
+  mode: offline
+  project: Diff-Kalman
+  workspace: null
+  plot_interval: 5

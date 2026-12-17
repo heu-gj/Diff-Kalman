@@ -1,0 +1,56 @@
+name: mot17
+seed: 10
+device: auto
+output_dir: runs
+
+data:
+  root: data/mot17
+  train_window: null
+  eval_start: 0  # Pipeline.py uses 0; run_mot17_table_diffkalman.py scores from 1.
+  workers: 0
+  file: T100.pt  # T20.pt / T50.pt / T100.pt
+
+system:
+  dt: 1.0
+  q_var: 0.01
+  r_var: 0.01
+
+model:
+  history_length: 3
+  embedding_dim: 32
+  hidden_dim: 32
+  num_heads: 1
+  transformer_layers: 1
+  gru_layers: 1
+  dropout: 0.2
+  scaling_bound: 1.5
+  downsample_rate: 1
+  normalize_increment: false
+  alpha_init_bias: null
+
+train:
+  test_best: true
+  epochs: 300
+  steps: null
+  batch_size: 5000
+  eval_batch_size: 512
+  eval_every: 1
+  lr: 0.00001
+  weight_decay: 0.0001
+  grad_clip: null
+  update_every: 1
+  plateau: false
+  save_period: 50
+
+loss:
+  prior: 1.0
+  posterior: 1.0
+  covariance: 1.0
+  latent: 0.0
+
+swanlab:
+  enabled: true
+  mode: offline
+  project: Diff-Kalman
+  workspace: null
+  plot_interval: 20

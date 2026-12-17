@@ -1,0 +1,7 @@
+torch>=2.5.1
+numpy>=1.24
+PyYAML>=6
+tqdm>=4.65
+colorama>=0.4.6; sys_platform == "win32"
+matplotlib>=3.7
+swanlab>=0.7.15
