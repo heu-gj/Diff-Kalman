@@ -42,7 +42,17 @@ python -m pip install -r requirements.txt
 
 ## Data Preparation
 
-The repository does not include datasets. Prepare only the experiment you plan to run.
+**Download:** [Google Drive](https://drive.google.com/drive/folders/1OZKdJlL2FFVkafsy_Qr2VIoqMSM_wFYq?usp=drive_link) · [Baidu Netdisk](https://pan.baidu.com/s/1pGayZ9-VWmhpH0epIiILcw) (extraction code: `vrus`)
+
+Place the prepared `.pt` files in the directories below. No preprocessing is required for these files.
+
+| Dataset | Directory | Configuration |
+| --- | --- | --- |
+| MOT17 | `data/mot17/` | Set `data.file` in [mot17.yaml](configs/mot17.yaml) to `T20.pt`, `T50.pt`, or `T100.pt` (default). |
+| Lorenz | `data/lorenz/` | Set `system.r_var` in [lorenz.yaml](configs/lorenz.yaml) to match the filename suffix (e.g., `r1.pt` → `1`). |
+
+<details>
+<summary>Optional: prepare the datasets yourself</summary>
 
 ### MOT17
 
@@ -51,8 +61,6 @@ Convert preprocessed bounding-box tracks (`mot17_xywh_T*_train*_val*_test*.pt`) 
 ```bash
 python -m datasets.mot17.prepare /path/to/mot17_tracks
 ```
-
-Set `data.file` in [mot17.yaml](configs/mot17.yaml) to the generated file: `T20.pt`, `T50.pt`, or `T100.pt` (default).
 
 ### Lorenz
 
@@ -63,6 +71,8 @@ python -m datasets.lorenz.generate /path/to/data_gen.pt --variance 1 --seed 10
 ```
 
 Match `--variance` to `system.r_var` in [lorenz.yaml](configs/lorenz.yaml): `1`, `0.1`, `0.01`, or `0.001` for 0, 10, 20, or 30 dB, respectively.
+
+</details>
 
 ## Training
 
