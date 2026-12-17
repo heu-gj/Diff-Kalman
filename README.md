@@ -63,9 +63,6 @@ python -m datasets.lorenz.generate /path/to/data_gen.pt --variance 1 --seed 10
 
 Match `--variance` to `system.r_var` in [lorenz.yaml](configs/lorenz.yaml): `1`, `0.1`, `0.01`, or `0.001` for 0, 10, 20, or 30 dB, respectively.
 
-> [!NOTE]
-> To match the process noise variance in **Table 2**, set `system.q_var` to `0.1`. The default is approximately `0.15`.
-
 ## Training
 
 | Experiment | Filter | Training | Validation and test |
