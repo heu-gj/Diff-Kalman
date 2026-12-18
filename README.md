@@ -18,7 +18,7 @@
 
 ## News
 
-- 🚧 **In progress** · We are preparing the documentation and results for the **NCLT** experiments.
+- 🛰️ **Dec 2026** · [NCLT Wheel-GPS fusion](#nclt-wheel-gps-fusion) is now available for training and evaluation.
 - 🚀 **Dec 2026** · We released the [PyTorch implementation](models/diff_kalman.py) and [experiment configs](configs) for MOT17 and Lorenz.
 - 🎉 **Sep 2026** · Diff-Kalman was accepted to the **NeurIPS 2026 Main Track** as a poster.
 
@@ -42,7 +42,7 @@ python -m pip install -r requirements.txt
 
 ## Data Preparation
 
-**Download:** [Google Drive](https://drive.google.com/drive/folders/1OZKdJlL2FFVkafsy_Qr2VIoqMSM_wFYq?usp=drive_link) · [Baidu Netdisk](https://pan.baidu.com/s/1pGayZ9-VWmhpH0epIiILcw) (extraction code: `vrus`)
+**MOT17 and Lorenz:** [Google Drive](https://drive.google.com/drive/folders/1OZKdJlL2FFVkafsy_Qr2VIoqMSM_wFYq?usp=drive_link) · [Baidu Netdisk](https://pan.baidu.com/s/1pGayZ9-VWmhpH0epIiILcw) (extraction code: `vrus`)
 
 Place the prepared `.pt` files in the directories below. No preprocessing is required for these files.
 
@@ -50,9 +50,16 @@ Place the prepared `.pt` files in the directories below. No preprocessing is req
 | --- | --- | --- |
 | MOT17 | `data/mot17/` | Set `data.file` in [mot17.yaml](configs/mot17.yaml) to `T20.pt`, `T50.pt`, or `T100.pt` (default). |
 | Lorenz | `data/lorenz/` | Set `system.r_var` in [lorenz.yaml](configs/lorenz.yaml) to match the filename suffix (e.g., `r1.pt` → `1`). |
+| NCLT | `data/nclt/` | Use the non-RTK splits with `data.use_rtk: false` in [nclt.yaml](configs/nclt.yaml). |
+
+### NCLT Wheel-GPS Fusion
+
+Download `train.pt`, `val.pt`, and `test.pt` from [FilterNet’s NCLT Fusion dataset](https://github.com/SongJgit/filternet/tree/master/data/nclt_fusion) into `data/nclt/`. The splits contain 22 training, 2 validation, and 3 test trajectories.
+
+Wheel odometry drives the prediction. GPS fixes correct the position when available; otherwise, the filter retains the prediction.
 
 <details>
-<summary>Optional: prepare the datasets yourself</summary>
+<summary>Optional: prepare MOT17 and Lorenz yourself</summary>
 
 ### MOT17
 
@@ -80,17 +87,22 @@ Match `--variance` to `system.r_var` in [lorenz.yaml](configs/lorenz.yaml): `1`,
 | --- | --- | --- | --- |
 | [MOT17](configs/mot17.yaml) | KF | 300 epochs | Full tracks |
 | [Lorenz](configs/lorenz.yaml) | EKF | 3,500 random batches of 256-step windows | Full 3,000-step sequences |
+| [NCLT](configs/nclt.yaml) | EKF | 100 epochs, 100-step windows | Full trajectories |
 
 ```bash
 python train.py --config configs/mot17.yaml
 python train.py --config configs/lorenz.yaml
+python train.py --config configs/nclt.yaml
 ```
 
 Runs are saved under `runs/<dataset>/train*`. Add `--no-swanlab` to disable experiment tracking.
 
 ## Evaluation
 
-Training automatically evaluates three validation-selected checkpoints on the test set. Results include prior and posterior MSE in dB (lower is better) for Diff-Kalman and the corresponding KF or EKF baseline.
+Training automatically evaluates three validation-selected checkpoints on the test set. The summary in `test/summary.csv` reports prior and posterior errors for each checkpoint. Lower is better.
+
+- **MOT17 and Lorenz:** MSE in dB.
+- **NCLT:** Position RMSE in meters (All). Squared errors are pooled across both position coordinates and all time steps before taking the square root.
 
 | Checkpoint | Validation criterion |
 | --- | --- |
@@ -103,4 +115,5 @@ To evaluate a saved checkpoint, replace the path below with your run's checkpoin
 ```bash
 python train.py --mode val --weights runs/lorenz/train/weights/best_posterior.pt
 python train.py --mode test --weights runs/lorenz/train/weights/best_posterior.pt
+python train.py --mode test --weights runs/nclt/train/weights/best_posterior.pt
 ```
