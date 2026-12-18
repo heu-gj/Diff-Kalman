@@ -50,11 +50,11 @@ Place the prepared `.pt` files in the directories below. No preprocessing is req
 | --- | --- | --- |
 | MOT17 | `data/mot17/` | Set `data.file` in [mot17.yaml](configs/mot17.yaml) to `T20.pt`, `T50.pt`, or `T100.pt` (default). |
 | Lorenz | `data/lorenz/` | Set `system.r_var` in [lorenz.yaml](configs/lorenz.yaml) to match the filename suffix (e.g., `r1.pt` → `1`). |
-| NCLT | `data/nclt/` | Use the non-RTK splits with `data.use_rtk: false` in [nclt.yaml](configs/nclt.yaml). |
+| NCLT | `data/nclt/` | Download `train.pt`, `val.pt`, and `test.pt` from [FilterNet](https://github.com/SongJgit/filternet/tree/master/data/nclt_fusion). |
 
 ### NCLT Wheel-GPS Fusion
 
-Download `train.pt`, `val.pt`, and `test.pt` from [FilterNet’s NCLT Fusion dataset](https://github.com/SongJgit/filternet/tree/master/data/nclt_fusion) into `data/nclt/`. The splits contain 22 training, 2 validation, and 3 test trajectories.
+The splits contain 22 training, 2 validation, and 3 test trajectories.
 
 Wheel odometry drives the prediction. GPS fixes correct the position when available; otherwise, the filter retains the prediction.
 
