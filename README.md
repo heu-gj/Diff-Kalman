@@ -117,3 +117,7 @@ python train.py --mode val --weights runs/lorenz/train/weights/best_posterior.pt
 python train.py --mode test --weights runs/lorenz/train/weights/best_posterior.pt
 python train.py --mode test --weights runs/nclt/train/weights/best_posterior.pt
 ```
+
+## Acknowledgements
+
+We thank the [KalmanNet](https://github.com/KalmanNet/KalmanNet_TSP) team for sharing the decimated Lorenz protocol and the [FilterNet](https://github.com/SongJgit/filternet) team for providing the NCLT Wheel-GPS fusion benchmark.
